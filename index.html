@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common AISA Agent - 通用 SA 召回智能体</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1 { color: #1a73e8; font-size: 2em; margin-bottom: 0.2em; }
+        .subtitle { color: #666; font-size: 1.1em; margin-bottom: 2em; }
+        h2 { color: #222; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; margin-top: 1.8em; }
+        .stage { background: #fff; border-radius: 10px; padding: 20px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        .stage h3 { margin-top: 0; color: #1a73e8; }
+        .pipeline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+        .pipeline .step { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 8px 16px; font-size: 0.9em; white-space: nowrap; }
+        .pipeline .arrow { color: #999; }
+        .footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #e0e0e0; color: #888; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+
+<h1>Common AISA Agent</h1>
+<p class="subtitle">通用 SA (Static Analysis) 召回智能体 — 基于 LangGraph 的 AI 代码静态分析系统</p>
+
+<h2>简介</h2>
+<p>通过大语言模型（LLM）驱动的多阶段流水线，自动化对代码变更进行 <strong>风险预估 → 上下文提取 → 深度分析 → 反思验证</strong>，发现代码中的缺陷、安全风险、性能问题和技术债。</p>
+
+<h2>工作流</h2>
+<div class="pipeline">
+    <span class="step">📋 规划</span><span class="arrow">→</span>
+    <span class="step">🔍 风险预估</span><span class="arrow">→</span>
+    <span class="step">📎 代码上下文</span><span class="arrow">→</span>
+    <span class="step">🧠 分析</span><span class="arrow">→</span>
+    <span class="step">🔄 反思</span><span class="arrow">→</span>
+    <span class="step">📤 结果上报</span>
+</div>
+
+<h2>三大核心阶段</h2>
+
+<div class="stage">
+    <h3>1. 风险预估 Risk Assess</h3>
+    <p>对代码 diff 进行快速扫描，利用 LLM 识别可能存在风险的代码位置（文件 + 行号 + 风险类型 + 描述），输出可疑点列表。这是第一道"粗筛"环节。</p>
+</div>
+
+<div class="stage">
+    <h3>2. 代码上下文 Code Context</h3>
+    <p>针对每个风险点，提取相关代码上下文（所在函数体、调用关系等），辅助后续分析获得更完整的信息并进行初步判定。</p>
+</div>
+
+<div class="stage">
+    <h3>3. 深度分析 Analysis</h3>
+    <p>结合完整上下文信息，精准判定风险是否为真正问题。结果经过反思阶段二次验证，减少误报。</p>
+</div>
+
+<h2>技术栈</h2>
+<ul>
+    <li><strong>LangGraph</strong> — 状态机工作流引擎</li>
+    <li><strong>大语言模型 (LLM)</strong> — 驱动各阶段分析与判定</li>
+    <li><strong>Python</strong> — 主要开发语言</li>
+</ul>
+
+<div class="footer">
+    <p>百度 EP-QA 团队 · 维护者: zhaolei25</p>
+</div>
+
+</body>
+</html>
